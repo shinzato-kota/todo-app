@@ -4,9 +4,7 @@
  * 削除を、画面を再読み込みせずに反映する。
  */
 
-// ESLint用: common.jsで定義した関数のため、
-// 定義されていないと判定しないよう知らせる
-/* global buildApiUrl */
+import { buildApiUrl } from './common.js';
 
 $(() => {
   registerDeleteHandler();
@@ -17,9 +15,8 @@ $(() => {
  * 確認してからカテゴリの削除のリクエストを送る関数を設定する。
  */
 function registerDeleteHandler() {
-  // イベントが発生した要素をthisで受け取るため、ここはアロー関数にしない
-  $('.js-delete-button').on('click', function () {
-    sendDeleteRequest($(this));
+  $('.js-delete-button').on('click', (event) => {
+    sendDeleteRequest($(event.currentTarget));
   });
 }
 
@@ -88,8 +85,9 @@ function switchToEmptyMessageIfNoCategory() {
  * @param {jQuery} $button 押された削除ボタン
  */
 function handleDeleteFailure(jqXHR, $row, $button) {
+  // 404は、別のタブで削除したカテゴリを、古い画面で削除したとき。
+  // 削除に成功したときと同じく、行を取り除く
   if (jqXHR.status === 404) {
-    // ほかの画面で削除されていたため、削除に成功したときと同じく行を取り除く
     window.alert('カテゴリが見つかりません。');
     $row.remove();
     switchToEmptyMessageIfNoCategory();

@@ -66,7 +66,7 @@ src/main/java/com/shinzato/todoapp/
   exception/   例外クラス・例外ハンドラー
 src/main/resources/
   templates/   画面のHTML(Thymeleaf)
-  static/      CSS・JavaScript
+  static/      CSS・JavaScript(タスク一覧のJavaScriptは、js/task-list/に機能ごとのファイルで置く)
 src/test/java/com/shinzato/todoapp/
                JUnitテスト
 db/            DDL(データベース・テーブル定義)・動作確認用データ
